@@ -22,20 +22,21 @@ export function Projects() {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ delay: index * 0.2, duration: 0.5 }}
-              className="relative w-full h-screen"
+              className="relative w-full min-h-[78svh] md:h-screen"
             >
               <iframe
                 src={project.url}
-                className="w-full h-full"
+                className="absolute inset-0 w-full h-full"
                 title={project.title}
+                loading="lazy"
               />
-              <div className="absolute inset-0 flex flex-col justify-center items-center bg-black/50 backdrop-blur-sm">
-                <h3 className="text-4xl font-bold mb-4">{project.title}</h3>
-                <p className="text-lg mb-8 text-center max-w-2xl">
+              <div className="absolute inset-0 flex flex-col justify-center items-center bg-black/55 md:bg-black/50 backdrop-blur-[2px] md:backdrop-blur-sm px-5 py-10">
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-center">{project.title}</h3>
+                <p className="text-base md:text-lg mb-6 md:mb-8 text-center max-w-2xl leading-relaxed">
                   {project.description}
                 </p>
                 <Button asChild>
-                  <a href={project.url} target="_blank">
+                  <a href={project.url} target="_blank" rel="noopener noreferrer">
                     Visit Project
                   </a>
                 </Button>

@@ -2,14 +2,13 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
-import Script from "next/script";
 import { Button } from "@/components/ui/button";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { projects } from "@/data/portfolio";
-import DeformingBackground from "@/components/DeformingBackground";
+import { MobileUniverseBackground } from "@/components/MobileUniverseBackground";
 
 
 export default function Home() {
@@ -18,15 +17,8 @@ export default function Home() {
 
   return (
     <>
-      <Script
-        type="module"
-        src="https://unpkg.com/@splinetool/viewer@1.11.2/build/spline-viewer.js"
-        strategy="beforeInteractive"
-      />
-      <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white relative overflow-x-hidden">
-        <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-10">
-           <DeformingBackground />
-        </div>
+      <div className="min-h-screen bg-black text-white relative overflow-x-hidden">
+        <MobileUniverseBackground />
 
         <Hero 
           onSeeProjects={() => {
@@ -48,9 +40,10 @@ export default function Home() {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="fixed bottom-10 left-1/2 transform -translate-x-1/2 z-50"
+            className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 transform -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-sm"
           >
             <Button
+              className="w-full min-h-11"
               onClick={() => {
                 if (currentProjectIndex === projects.length - 1) {
                   const element = document.getElementById("contact");

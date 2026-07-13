@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect } from "react";
+import React, { createContext, useContext, useEffect, useRef } from "react";
 import { useMotionValue, MotionValue } from "framer-motion";
 
 interface MouseContextType {
@@ -21,17 +21,26 @@ export const useMouse = () => {
 export const MouseProvider = ({ children }: { children: React.ReactNode }) => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
+  const frame = useRef<number | null>(null);
+  const pointer = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     const handleMouseMove = (event: MouseEvent) => {
-      x.set(event.clientX);
-      y.set(event.clientY);
+      pointer.current = { x: event.clientX, y: event.clientY };
+      if (frame.current !== null) return;
+
+      frame.current = requestAnimationFrame(() => {
+        x.set(pointer.current.x);
+        y.set(pointer.current.y);
+        frame.current = null;
+      });
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
     };
   }, [x, y]);
 

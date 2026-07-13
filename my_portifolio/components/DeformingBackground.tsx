@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useMemo } from "react";
+import React, { useRef, useMemo, useEffect, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -99,9 +99,22 @@ const DeformingPlane = () => {
 };
 
 export default function DeformingBackground() {
+    const [isVisible, setIsVisible] = useState(true);
+
+    useEffect(() => {
+        const handleVisibilityChange = () => setIsVisible(!document.hidden);
+        document.addEventListener("visibilitychange", handleVisibilityChange);
+        return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
+    }, []);
+
     return (
         <div className="fixed top-0 left-0 w-full h-full z-0 pointer-events-none">
-            <Canvas camera={{ position: [0, 0, 5], fov: 75 }} gl={{ alpha: true }}>
+            <Canvas
+                camera={{ position: [0, 0, 5], fov: 75 }}
+                dpr={[1, 1.5]}
+                frameloop={isVisible ? "always" : "never"}
+                gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
+            >
                 <DeformingPlane />
             </Canvas>
         </div>

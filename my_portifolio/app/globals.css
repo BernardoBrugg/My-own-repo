@@ -127,3 +127,88 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
+
+.mobile-universe {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 48% 42%, rgba(86, 38, 144, 0.28), transparent 32%),
+    linear-gradient(165deg, #020105 0%, #0b0318 52%, #020106 100%);
+}
+
+.mobile-nebula {
+  position: absolute;
+  width: 135vw;
+  height: 78vh;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.65;
+  will-change: transform;
+}
+
+.mobile-nebula-one {
+  top: -18%;
+  left: -55%;
+  background: radial-gradient(ellipse, rgba(126, 52, 214, 0.55), rgba(61, 23, 130, 0.2) 42%, transparent 70%);
+  animation: mobile-nebula-drift 18s ease-in-out infinite alternate;
+}
+
+.mobile-nebula-two {
+  right: -62%;
+  bottom: -16%;
+  background: radial-gradient(ellipse, rgba(71, 46, 191, 0.42), rgba(133, 48, 181, 0.16) 45%, transparent 72%);
+  animation: mobile-nebula-drift 22s ease-in-out -7s infinite alternate-reverse;
+}
+
+.mobile-stars {
+  position: absolute;
+  inset: -15%;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+.mobile-stars-near {
+  opacity: 0.8;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.95) 0 1px, transparent 1.35px),
+    radial-gradient(circle, rgba(195,151,255,.9) 0 1px, transparent 1.5px);
+  background-size: 71px 83px, 113px 137px;
+  background-position: 13px 17px, 47px 61px;
+  animation: mobile-stars-drift 28s linear infinite;
+}
+
+.mobile-stars-far {
+  opacity: 0.38;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.9) 0 .7px, transparent 1px),
+    radial-gradient(circle, rgba(130,100,255,.8) 0 .8px, transparent 1.1px);
+  background-size: 43px 57px, 89px 101px;
+  background-position: 21px 9px, 8px 35px;
+  animation: mobile-stars-drift 44s linear -12s infinite reverse;
+}
+
+.mobile-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 25%, rgba(1,0,5,.46) 100%),
+    linear-gradient(to bottom, rgba(1,0,5,.12), rgba(2,0,8,.48));
+}
+
+@keyframes mobile-stars-drift {
+  to { transform: translate3d(2.5rem, 4rem, 0); }
+}
+
+@keyframes mobile-nebula-drift {
+  to { transform: translate3d(9vw, 4vh, 0) scale(1.08) rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-stars,
+  .mobile-nebula {
+    animation: none;
+  }
+}

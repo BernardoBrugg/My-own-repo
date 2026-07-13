@@ -2,8 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { FaEnvelope, FaPhone } from "react-icons/fa";
-import { SiLinkedin } from "react-icons/si";
+import { FaEnvelope, FaPhone, FaLinkedin } from "react-icons/fa";
 import { contactInfo } from "@/data/portfolio";
 import { ReactiveElement } from "@/components/ui/ReactiveElement";
 import LiquidGlassView from "@/components/ui/liquid-glass";
@@ -15,7 +14,7 @@ export function Contact() {
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
-      className="flex flex-col items-center justify-center min-h-[calc(100vh-80px)] px-4 py-20 relative z-10"
+      className="flex flex-col items-center justify-center min-h-[calc(100svh-80px)] px-4 py-14 md:py-20 relative z-10"
     >
       <div className="max-w-4xl mx-auto flex flex-col items-center w-full">
         <ReactiveElement strength={12}>
@@ -26,7 +25,7 @@ export function Contact() {
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
               className="w-full"
             >
-              <LiquidGlassView style={{ padding: "40px", width: "100%" }}>
+              <LiquidGlassView style={{ padding: "clamp(20px, 6vw, 40px)", width: "100%" }}>
                 <h2 className="text-3xl font-bold mb-8 flex items-center justify-center gap-2 text-center text-white">
                   <FaEnvelope /> Contact
                 </h2>
@@ -57,8 +56,9 @@ export function Contact() {
                         <a
                           href={contactInfo.linkedin}
                           target="_blank"
+                          rel="noopener noreferrer"
                         >
-                          <SiLinkedin className="inline mr-2" /> LinkedIn
+                          <FaLinkedin className="inline mr-2" /> LinkedIn
                         </a>
                       </Button>
                     </ReactiveElement>

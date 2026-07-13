@@ -21,7 +21,7 @@ export default function Home() {
       <Script
         type="module"
         src="https://unpkg.com/@splinetool/viewer@1.11.2/build/spline-viewer.js"
-        strategy="beforeInteractive"
+        strategy="afterInteractive"
       />
       <motion.div 
         initial={{ opacity: 0 }}
@@ -32,6 +32,7 @@ export default function Home() {
         {/* Spline Background Layer */}
         <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
           <div
+            className="fixed inset-0 h-screen w-full"
             dangerouslySetInnerHTML={{
               __html:
                 '<spline-viewer url="https://prod.spline.design/derKFBn6Xh71KD1J/scene.splinecode"></spline-viewer>',

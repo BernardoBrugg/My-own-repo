@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef,  useState, useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { motion, useSpring } from "framer-motion";
 import { useMouse } from "@/components/providers/MouseProvider";
 
@@ -19,69 +19,60 @@ export const ReactiveElement = ({
 }: ReactiveElementProps) => {
   const { x, y } = useMouse();
   const ref = useRef<HTMLDivElement>(null);
-
-  const [rect, setRect] = useState<DOMRect | null>(null);
-
-  useEffect(() => {
-    if (ref.current) {
-        setRect(ref.current.getBoundingClientRect());
-    }
-    const handleResize = () => {
-        if(ref.current) setRect(ref.current.getBoundingClientRect());
-    }
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-  const springConfig = { stiffness: 150, damping: 15 };
-  const dX = useSpring(0, springConfig);
-  const dY = useSpring(0, springConfig);
+  const visible = useRef(false);
+  const dX = useSpring(0, { stiffness: 150, damping: 15 });
+  const dY = useSpring(0, { stiffness: 150, damping: 15 });
 
   useEffect(() => {
-     const update = () => {
-         if (!rect) return;
-         const mx = x.get();
-         const my = y.get();
-         
-         const centerX = rect.left + rect.width / 2;
-         const centerY = rect.top + rect.height / 2;
-         
-         const distX = mx - centerX;
-         const distY = my - centerY;
-         const dist = Math.sqrt(distX * distX + distY * distY);
-         
-         const radius = 300;
-         
-         if (dist < radius) {
-             const force = (radius - dist) / radius;
-             const push = force * strength; 
-             
-             dX.set( (distX / dist) * push );
-             dY.set( (distY / dist) * push );
-         } else {
-             dX.set(0);
-             dY.set(0);
-         }
-     };
+    const element = ref.current;
+    if (!element) return;
 
-     const unsubscribeX = x.on("change", update);
-     const unsubscribeY = y.on("change", update);
-     
-     return () => {
-         unsubscribeX();
-         unsubscribeY();
-     }
-  }, [rect, strength, x, y, dX, dY]);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible.current = entry.isIntersecting;
+        if (!entry.isIntersecting) {
+          dX.set(0);
+          dY.set(0);
+        }
+      },
+      { rootMargin: "320px" }
+    );
 
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [dX, dY]);
+
+  useEffect(() => {
+    const update = () => {
+      const element = ref.current;
+      if (!element || !visible.current) return;
+
+      const rect = element.getBoundingClientRect();
+      const distX = x.get() - (rect.left + rect.width / 2);
+      const distY = y.get() - (rect.top + rect.height / 2);
+      const dist = Math.hypot(distX, distY);
+      const radius = 300;
+
+      if (dist > 0 && dist < radius) {
+        const push = ((radius - dist) / radius) * strength;
+        dX.set((distX / dist) * push);
+        dY.set((distY / dist) * push);
+      } else {
+        dX.set(0);
+        dY.set(0);
+      }
+    };
+
+    // MouseProvider updates x immediately before y, so subscribing to y runs
+    // once per animation frame with both coordinates already synchronized.
+    return y.on("change", update);
+  }, [strength, x, y, dX, dY]);
 
   const MotionComponent = useMemo(() => motion(Component), [Component]);
 
   return (
     // eslint-disable-next-line
-    <MotionComponent
-      ref={ref}
-      className={className}
-      style={{ x: dX, y: dY }}
-    >
+    <MotionComponent ref={ref} className={className} style={{ x: dX, y: dY }}>
       {children}
     </MotionComponent>
   );
